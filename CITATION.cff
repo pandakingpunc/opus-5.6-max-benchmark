@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Opus 5.6 Max Benchmark"
+type: software
+authors:
+  - family-names: "Karatüm"
+    given-names: "Mustafa"
+    orcid: "https://orcid.org/0009-0006-7053-2872"
+license: MIT
+date-released: 2026-12-23
+repository-code: "https://github.com/pandakingpunc/opus-5.6-max-benchmark"
+keywords:
+  - Claude
+  - Opus 5.6 Max
+  - benchmark
+  - LLM
+  - simulation
+  - cosmology
+  - procedural-animation

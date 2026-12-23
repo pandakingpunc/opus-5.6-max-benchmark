@@ -1,0 +1,12 @@
+# Dependencies and build outputs
+**/node_modules/
+**/dist/
+*.log
+
+# Model QA / preview screenshots (not imported by app source code; kept locally)
+advanced-dark-energy-simulation/.qa/
+create-anime-using-code/.preview/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

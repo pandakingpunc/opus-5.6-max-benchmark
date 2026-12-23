@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Anybody";
+  src: url("./assets/fonts/anybody-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Anybody";
+  src: url("./assets/fonts/anybody-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+}
+@font-face {
+  font-family: "Commissioner";
+  src: url("./assets/fonts/commissioner-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Commissioner";
+  src: url("./assets/fonts/commissioner-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+}
+
+/*
+  Renk sistemi Doppler'den gelir ve her yerde aynı anlamı taşır:
+  mavi = kütleçekim (madde), kızıl = karanlık enerji, kehribar = ışıma.
+*/
+:root {
+  color-scheme: dark;
+  --bg: #08080b;
+  --ink: #efe8dc;
+  --ink-2: #bdb6aa;
+  --ink-3: #938c81;
+  --line: rgb(239 232 220 / 0.17);
+  --pull: #8cc2ff;
+  --push: #ff6047;
+  --heat: #ffc774;
+  --scrim: 8 8 11;
+  --map-h: clamp(148px, calc(80dvh - 424px), 300px);
+  --chart-h: clamp(112px, 20dvh, 188px);
+}
+:root[data-plate="true"] {
+  color-scheme: light;
+  --bg: #ece6d9;
+  --ink: #17191d;
+  --ink-2: #44464a;
+  --ink-3: #66645f;
+  --line: rgb(23 25 29 / 0.2);
+  --pull: #1c4f91;
+  --push: #b02a18;
+  --heat: #9a6207;
+  --scrim: 236 230 217;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-pull: var(--pull);
+  --color-push: var(--push);
+  --color-heat: var(--heat);
+  --font-sans: "Commissioner", ui-sans-serif, system-ui, sans-serif;
+  --breakpoint-wide: 1180px;
+  --font-display: "Anybody", "Commissioner", ui-sans-serif, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  word-spacing: 0.06em;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: var(--push);
+  color: var(--bg);
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+:focus-visible {
+  outline: 2px solid var(--heat);
+  outline-offset: 3px;
+}
+sub,
+sup {
+  font-size: 0.68em;
+  line-height: 0;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 116, "wght" 560;
+}
+
+/* Sahnenin üstündeki yazının okunması için yumuşak perdeler */
+.scrim-left {
+  background: linear-gradient(to right, rgb(var(--scrim) / 0.86), rgb(var(--scrim) / 0.55) 48%, rgb(var(--scrim) / 0));
+}
+.scrim-right {
+  background: linear-gradient(to left, rgb(var(--scrim) / 0.92), rgb(var(--scrim) / 0.72) 55%, rgb(var(--scrim) / 0));
+}
+.scrim-bottom {
+  background: linear-gradient(to top, rgb(var(--scrim) / 0.94), rgb(var(--scrim) / 0.6) 55%, rgb(var(--scrim) / 0));
+}
+.scrim-top {
+  background: linear-gradient(to bottom, rgb(var(--scrim) / 0.88), rgb(var(--scrim) / 0.5) 55%, rgb(var(--scrim) / 0));
+}
+.sheet {
+  background: rgb(var(--scrim) / 0.95);
+}
+
+/* Kaydırıcılar */
+.range {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--ink) var(--fill, 50%), var(--line) var(--fill, 50%));
+}
+.range::-moz-range-track {
+  height: 2px;
+  background: linear-gradient(to right, var(--ink) var(--fill, 50%), var(--line) var(--fill, 50%));
+}
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+}
+.range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+}
+.range:active::-webkit-slider-thumb {
+  background: var(--ink);
+}
+.range:active::-moz-range-thumb {
+  background: var(--ink);
+}
+
+.scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+dialog {
+  color: var(--ink);
+}
+dialog::backdrop {
+  background: rgb(var(--scrim) / 0.72);
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.caption-in {
+  animation: caption-in 0.7s ease-out both;
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.sheet-in {
+  animation: sheet-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

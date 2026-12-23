@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "M PLUS Rounded 1c", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --color-ink: #0b0a24;
+  --color-night: #171443;
+  --color-star: #ffe0a0;
+  --color-ember: #ffb46a;
+  --color-mist: #ddd6f7;
+  --color-scarf: #e8384e;
+}
+
+/* yatay ve yeterince geniş ekran: yazı solda, Ela sağda */
+@custom-variant wide (@media (min-width: 900px) and (min-aspect-ratio: 5/4));
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: #05040f;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+:where(button, a, input, [role="slider"]):focus-visible {
+  outline: 3px solid var(--color-star);
+  outline-offset: 3px;
+}
+
+/* bekleme ekranının yazı alanı: geniş ekranda soldan, dar ekranda alttan ve üstten koyulaşır */
+.scrim {
+  background:
+    linear-gradient(180deg, rgb(15 11 46 / 0.72) 0%, rgb(15 11 46 / 0) 30%),
+    linear-gradient(0deg, rgb(13 9 40 / 0.94) 0%, rgb(13 9 40 / 0.78) 30%, rgb(13 9 40 / 0) 56%);
+}
+@media (min-width: 900px) and (min-aspect-ratio: 5/4) {
+  .scrim {
+    background: linear-gradient(98deg, rgb(17 12 50 / 0.9) 0%, rgb(20 14 58 / 0.68) 34%, rgb(24 16 62 / 0) 60%);
+  }
+}
+
+@keyframes yildiz {
+  0%,
+  100% {
+    transform: rotate(-7deg) scale(1);
+  }
+  50% {
+    transform: rotate(7deg) scale(1.07);
+  }
+}
+.yildiz {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: yildiz 4.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .yildiz {
+    animation: none;
+  }
+}
+
+input[type="range"].ses {
+  appearance: none;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(to right, var(--color-star) var(--v), rgb(255 255 255 / 0.28) var(--v));
+}
+input[type="range"].ses::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--color-star);
+}
+input[type="range"].ses::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-star);
+}
